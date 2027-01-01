@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="stylesheet" type="text/css" href="pages.css">
+  <title>MAJIWOO - Categories</title>
+</head>
+<body class="page">
+  <header class="header">
+    <div class="container header-inner">
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="product.html">Product</a>
+        <a href="category.html" class="active">Categories</a>
+        <a href="sale.html" class="sale-link">SALE</a>
+      </nav>
+      <a href="index.html" class="logo">
+        <h2>MAJIWOO</h2>
+      </a>
+      <div class="header-actions">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="10" cy="11" r="7"/><path d="M20 20l-4-4"/>
+          </svg>
+          <input type="search" id="productSearch" placeholder="Search" aria-label="Search products">
+        </label>
+        <button class="icon-btn" id="cartBtn" aria-label="Open shopping cart" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn" aria-label="Account" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <h1 class="page-title">CATEGORIES</h1>
+      <p class="page-sub">Shop by type</p>
+    </div>
+  </section>
+
+  <section class="products-section page-products">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab active" type="button" data-cat="top">Top</button>
+        <button class="tab" type="button" data-cat="bottom">Bottom</button>
+        <button class="tab" type="button" data-cat="dress">Dress</button>
+        <button class="tab" type="button" data-cat="set">Set</button>
+        <button class="tab" type="button" data-cat="knit">Knit</button>
+        <button class="tab" type="button" data-cat="outer">Outer</button>
+      </div>
+      <div class="product-panel">
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">MAJIWOO</div>
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <a href="#">News</a>
+        <a href="#">Official Store</a>
+        <a href="#">Company</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Get Help</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping</a>
+        <a href="#">Payment</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="Twitter">t</a>
+          <a href="#" aria-label="YouTube">&#9654;</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-links">
+      <a href="#">Guide</a>
+      <a href="#">Terms &amp; Conditions</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+    <div class="copyright">&copy; 2026 MAJIWOO. All Rights Reserved.</div>
+  </footer>
+
+  <!-- Product details dialog -->
+  <div class="shop-overlay" id="productOverlay" aria-hidden="true">
+    <section class="shop-dialog product-dialog" role="dialog" aria-modal="true" aria-labelledby="detailName">
+      <button class="dialog-close" type="button" data-close="product" aria-label="Close">×</button>
+      <img id="detailImage" class="detail-image" src="" alt="Selected product">
+      <div class="detail-info">
+        <p class="dialog-kicker">MAJIWOO COLLECTION</p>
+        <h2 id="detailName"></h2>
+        <p id="detailPrice" class="detail-price"></p>
+        <p class="detail-description">A lovely addition to your everyday wardrobe. Select Add to Cart to keep this item in your shopping bag.</p>
+        <button id="addCartBtn" class="primary-shop-btn" type="button">ADD TO CART</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Shopping cart dialog -->
+  <div class="shop-overlay" id="cartOverlay" aria-hidden="true">
+    <section class="shop-dialog cart-dialog" role="dialog" aria-modal="true" aria-labelledby="cartHeading">
+      <button class="dialog-close" type="button" data-close="cart" aria-label="Close">×</button>
+      <p class="dialog-kicker">YOUR SELECTION</p>
+      <h2 id="cartHeading">Shopping Cart</h2>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <strong id="totalPrice">Total: Rp. 0</strong>
+        <button id="continueShopping" class="primary-shop-btn" type="button">CONTINUE SHOPPING</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

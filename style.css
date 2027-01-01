@@ -149,7 +149,7 @@ button
   display: flex;
   align-items: center;
   gap: 6px;
-  width: 100px;
+  width: 200px;
   padding: 6px 12px;
   background: #f2f2f2;
   border-radius: 10px;
@@ -281,7 +281,7 @@ button
   }
   .search
   {
-    width: 90px;
+    width: 180px;
   }
   .hero-inner 
   {
@@ -352,7 +352,7 @@ button
   }
   .search 
   {
-    width: 100px;
+    width: 150px;
   }
   .header-actions 
   {
@@ -405,7 +405,7 @@ button
   }
   .search 
   {
-    width: 80px;
+    width: 120px;
     padding: 5px 8px;
   }
   .header-actions 
@@ -1576,4 +1576,343 @@ html {
     width: 60px;
     height: 75px;
   }
+}
+
+
+/* ===== Page additions (hero slider, inner pages, bigger product text, order toast) ===== */
+/* ============================================================
+   MAJIWOO - extra styles for the separate pages.
+   Load after style.css. Only changes what is listed here.
+   ============================================================ */
+
+/* ---------- Header: active link underline shows on mobile too ---------- */
+.header .nav a.active::after {
+  display: block;
+}
+
+/* ---------- Hero: text on the left, wide image panel on the right (radio dots pick the image) ---------- */
+.hero-wrap {
+  display: grid;
+  grid-template-columns: minmax(260px, 4fr) 6fr;
+  align-items: start;
+  gap: 32px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 32px;
+}
+
+.hero-text {
+  text-align: left;
+  align-self: start;
+  padding-top: 0;
+}
+
+.hero-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(44px, 5vw, 80px);
+  font-weight: 400;
+  letter-spacing: 6px;
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+.hero-sub {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero-text .line {
+  width: 120px;
+  border: 0;
+  border-top: 1px solid #000;
+  margin: 18px 0;
+}
+
+.hero-desc {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.hero-slider {
+  position: relative;
+  width: 100%;
+}
+
+.hero-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* The box the images slide in and out of: wide and tall */
+.hero-frame {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  background: #f8f7f3;
+}
+
+/* Images keep their real proportions, sized to fill the box */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  mix-blend-mode: multiply;
+  transform: translateX(100%);
+  transition: transform 0.7s ease;
+}
+
+/* Selected image slides in from the right and stops in the centre */
+#hero-1:checked ~ .hero-frame .s1,
+#hero-2:checked ~ .hero-frame .s2,
+#hero-3:checked ~ .hero-frame .s3,
+#hero-4:checked ~ .hero-frame .s4 {
+  transform: translateX(0);
+  z-index: 1;
+}
+
+.hero-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.hero-dots label {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #c9c5bb;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#hero-1:checked ~ .hero-dots label[for="hero-1"],
+#hero-2:checked ~ .hero-dots label[for="hero-2"],
+#hero-3:checked ~ .hero-dots label[for="hero-3"],
+#hero-4:checked ~ .hero-dots label[for="hero-4"] {
+  background: #111;
+  transform: scale(1.25);
+}
+
+@media (max-width: 992px) {
+  .hero-wrap {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 24px;
+    padding: 30px 20px;
+  }
+  .hero-text {
+    text-align: center;
+  }
+  .hero-text .line {
+    margin: 18px auto;
+  }
+  .hero-slider {
+    max-width: 720px;
+  }
+  .hero-frame {
+    height: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-frame {
+    height: 320px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-frame {
+    height: 280px;
+  }
+  .hero-desc {
+    font-size: 15px;
+  }
+}
+
+/* ---------- Four small standing images under the hero heading (no sliding) ---------- */
+.hero-thumbs {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.hero-thumbs img {
+  width: 130px;
+  height: 200px;
+  object-fit: contain;
+  object-position: center bottom;
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 992px) {
+  .hero-thumbs {
+    justify-content: center;
+  }
+}
+
+/* ---------- Hero responsive: the four standing images stop below 992px ---------- */
+@media (max-width: 992px) {
+  .hero-thumbs {
+    display: none;
+  }
+  .hero-slider {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-wrap {
+    padding: 24px 16px;
+  }
+  .hero-slider {
+    max-width: 100%;
+  }
+  .hero-frame {
+    height: 320px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-wrap {
+    padding: 20px 12px;
+  }
+  .hero-frame {
+    height: 280px;
+  }
+}
+
+/* ---------- Inner page heading (PRODUCT / CATEGORIES / SALE) ---------- */
+.page-head {
+  padding: 50px 0 0;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.page-sub {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #777;
+}
+
+.page-products {
+  padding-top: 30px;
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 26px;
+  }
+}
+
+/* ---------- Sale banner on the SALE page ---------- */
+.sale-banner {
+  margin-top: 30px;
+  padding: 40px 0;
+  background: #f8f7f3;
+  text-align: center;
+}
+
+.sale-banner h2 {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.sale-banner p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* ---------- Bigger product text (easy to read on mobile) ---------- */
+.product-card .p-name {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.product-card .p-price {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+}
+
+.product-card .card-add-btn {
+  margin-top: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+.best-card .name {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.best-card .price {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+}
+
+@media (max-width: 768px) {
+  .product-card .p-name {
+    font-size: 15px;
+  }
+
+  .product-card .p-price {
+    font-size: 14px;
+  }
+
+  .best-card .name {
+    font-size: 14px;
+  }
+
+  .best-card .price {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .product-card .p-name {
+    font-size: 14px;
+  }
+
+  .product-card .p-price {
+    font-size: 13px;
+  }
+
+  .product-card .card-add-btn {
+    font-size: 11px;
+  }
+}
+
+/* ---------- Order confirmed notification ---------- */
+.toast.confirm {
+  padding: 16px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }

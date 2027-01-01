@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" type="text/css" href="style.css">
-  <title>Mejiwoo Fashion</title>
+  <title>MAJIWOO - Home</title>
 </head>
 <body>
   <header class="header">
@@ -15,12 +15,12 @@
         <span></span>
       </button>
       <nav class="nav">
-        <a href="#" class="active">Home</a>
-        <a href="#products">Product</a>
-        <a href="#products" id="categoriesLink">Categories</a>
-        <a href="#products" class="sale-link">SALE</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="product.html">Product</a>
+        <a href="category.html">Categories</a>
+        <a href="sale.html" class="sale-link">SALE</a>
       </nav>
-      <a href="#home" class="logo">
+      <a href="index.html" class="logo">
         <h2>MAJIWOO</h2>
       </a>
       <div class="header-actions">
@@ -36,7 +36,7 @@
           </svg>
           <span class="badge" id="cartCount">0</span>
         </button>
-        <button class="icon-btn" aria-label="Account">
+        <button class="icon-btn" aria-label="Account" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>
           </svg>
@@ -46,53 +46,76 @@
   </header>
 
   <section class="hero" id="home">
-    <div class="hero-inner">
-      <img class="models" src="image 21.jpg" alt="Model wearing striped knit and denim skirt">
-      <img class="models" src="image 22.jpg" alt="Model wearing denim jacket and dress">
-      <div class="main">
-        <h2 class="title">MAJIWOO</h2>
-        <p class="brand1">Korean Style</p>
+    <div class="hero-wrap">
+      <div class="hero-text">
+        <h2 class="hero-title">MAJIWOO</h2>
+        <p class="hero-sub">Korean Style</p>
         <hr class="line">
-        <p class="brand2">make your everyday look prettier<br>with MAJIWOO Korean Made</p>
+        <p class="hero-desc">make your everyday look prettier<br>with MAJIWOO Korean Made</p>
+        <div class="hero-thumbs">
+          <img src="image 21.jpg" alt="Model wearing striped knit and denim skirt">
+          <img src="image 22.jpg" alt="Model wearing denim jacket and dress">
+          <img src="image 23.jpg" alt="Model wearing pink striped cardigan and white skirt">
+          <img src="image 24.jpg" alt="Model wearing white jacket and wide-leg jeans">
+        </div>
       </div>
-      <img class="models" src="image 23.jpg" alt="Model wearing pink striped cardigan and white skirt">
-      <img class="models" src="image 24.jpg" alt="Model wearing white jacket and wide-leg jeans">
+
+      <div class="hero-slider">
+        <input type="radio" name="hero" id="hero-1" class="hero-radio" checked>
+        <input type="radio" name="hero" id="hero-2" class="hero-radio">
+        <input type="radio" name="hero" id="hero-3" class="hero-radio">
+        <input type="radio" name="hero" id="hero-4" class="hero-radio">
+
+        <div class="hero-frame">
+          <img class="hero-slide s1" src="image 21.jpg" alt="Model wearing striped knit and denim skirt">
+          <img class="hero-slide s2" src="image 22.jpg" alt="Model wearing denim jacket and dress">
+          <img class="hero-slide s3" src="image 23.jpg" alt="Model wearing pink striped cardigan and white skirt">
+          <img class="hero-slide s4" src="image 24.jpg" alt="Model wearing white jacket and wide-leg jeans">
+        </div>
+
+        <div class="hero-dots">
+          <label for="hero-1" aria-label="Show image 1"></label>
+          <label for="hero-2" aria-label="Show image 2"></label>
+          <label for="hero-3" aria-label="Show image 3"></label>
+          <label for="hero-4" aria-label="Show image 4"></label>
+        </div>
+      </div>
     </div>
   </section>
 
-<section class="collection-section" id="collections">
+  <section class="collection-section" id="collections">
     <div class="container">
       <h2 class="section-title">Season Collections</h2>
       <div class="season-grid">
         <article class="season-card">
           <img class="photo" src="Frame 31.jpg" alt="Spring collection">
           <h3>SPRING</h3>
-          <a href="#products" class="more-btn" data-show-all>MORE</a>
+          <a href="product.html" class="more-btn">MORE</a>
         </article>
         <article class="season-card">
           <img class="photo" src="Frame 32.jpg" alt="Summer collection">
           <h3>SUMMER</h3>
-          <a href="#products" class="more-btn" data-show-all>MORE</a>
+          <a href="product.html" class="more-btn">MORE</a>
         </article>
         <article class="season-card">
           <img class="photo" src="Frame 33.jpg" alt="Winter collection">
           <h3>WINTER</h3>
-          <a href="#products" class="more-btn" data-show-all>MORE</a>
+          <a href="product.html" class="more-btn">MORE</a>
         </article>
       </div>
     </div>
   </section>
 
- <!-- Best Seller slider -->
+  <!-- Best Seller slider -->
   <section class="best-section">
     <div class="container">
-     <h2 class="section-title">Our Best Seller</h2>
+      <h2 class="section-title">Our Best Seller</h2>
       <div class="slider">
-        <button class="slider-btn prev" aria-label="Previous product">&#8249;</button>
+        <button class="slider-btn prev" type="button" aria-label="Previous product">&#8249;</button>
         <div class="best-track">
           <article class="best-card">
-           <img class="photo" src="image 41.jpg" alt="Euphoria Crop Blouse">
-           <p class="name">Euphoria Crop Blouse</p>
+            <img class="photo" src="image 41.jpg" alt="Euphoria Crop Blouse">
+            <p class="name">Euphoria Crop Blouse</p>
             <p class="price">Rp. 125.000</p>
           </article>
           <article class="best-card">
@@ -116,17 +139,18 @@
             <p class="price">Rp. 115.000</p>
           </article>
           <article class="best-card">
-            <img class="photo" src="Frame 69.jpg" alt="Pleated Midi Skirt">
+            <img class="photo" src="Frame 69.jpg" alt="Midi Skirt">
             <p class="name">Midi Skirt</p>
             <p class="price">Rp. 155.000</p>
           </article>
         </div>
-        <button class="slider-btn next" aria-label="Next product">&#8250;</button>
+        <button class="slider-btn next" type="button" aria-label="Next product">&#8250;</button>
       </div>
     </div>
   </section>
+
   <!-- Promo banner -->
-  <section class="promo" id="sale">
+  <section class="promo">
     <div class="container promo-inner">
       <div class="promo-imgs">
         <img class="promo-photo" src="image 51.jpg" alt="Promo item 1">
@@ -135,60 +159,40 @@
       <div class="promo-text">
         <h2>Get 50% Off</h2>
         <p>for all new product purchases<br>min. purchase Rp. 550.000</p>
-        <a href="#" class="shop-btn">SHOP NOW</a>
+        <a href="sale.html" class="shop-btn">SHOP NOW</a>
       </div>
       <div class="promo-imgs">
         <img class="promo-photo1" src="image 53.jpg" alt="Promo item 3">
       </div>
     </div>
   </section>
-  <!-- Our Products -->
-  <section class="products-section" id="products">
-    <div class="container">
-      <h2 class="section-title">Our Products</h2>
-      <div class="tabs">
-        <button class="tab active" data-cat="top">Top</button>
-        <button class="tab" data-cat="bottom">Bottom</button>
-        <button class="tab" data-cat="dress">Dress</button>
-        <button class="tab" data-cat="set">Set</button>
-        <button class="tab" data-cat="knit">Knit</button>
-        <button class="tab" data-cat="outer">Outer</button>
-      </div>
-      <div class="product-panel">
-        <div class="product-grid" id="productGrid"></div>
-        <div class="see-more-wrap">
-          <a href="#products" class="see-more" id="seeMore">SEE MORE &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-    <!-- Featured Collections -->
+
+  <!-- Featured Collections -->
   <section class="featured-section">
     <div class="container">
       <h2 class="section-title">Our Featured Collections</h2>
-
       <div class="feature-grid">
-        <a href="#products" class="feature-card">
-         <img class="photo" src="image 71.jpg" alt="Colorful knitwear series">
+        <a href="product.html" class="feature-card">
+          <img class="photo" src="image 71.jpg" alt="Colorful knitwear series">
           <span class="feature-label">COLORFUL KNITWEAR<br>SERIES</span>
-         <span class="feature-arrow">&#8618;</span>
+          <span class="feature-arrow">&#8618;</span>
         </a>
-        <a href="#products" class="feature-card tall">
+        <a href="product.html" class="feature-card tall">
           <img class="photo" src="image 72.jpg" alt="Jiwoo made special series">
           <span class="feature-label">JIWOO MADE SPECIAL<br>SERIES</span>
           <span class="feature-arrow">&#8618;</span>
         </a>
-        <a href="#products" class="feature-card">
+        <a href="product.html" class="feature-card">
           <img class="photo" src="image 73.jpg" alt="Fresher top series">
           <span class="feature-label">FRESHER TOP<br>SERIES</span>
           <span class="feature-arrow">&#8618;</span>
         </a>
-        <a href="#products" class="feature-card">
+        <a href="product.html" class="feature-card">
           <img class="photo" src="image 74.jpg" alt="Top pants series">
           <span class="feature-label">TOP PANTS<br>SERIES</span>
           <span class="feature-arrow">&#8618;</span>
         </a>
-        <a href="#products" class="feature-card">
+        <a href="product.html" class="feature-card">
           <img class="photo" src="image 75.jpg" alt="Sweet dresses series">
           <span class="feature-label">SWEET DRESSES<br>SERIES</span>
           <span class="feature-arrow">&#8618;</span>
@@ -196,13 +200,13 @@
       </div>
     </div>
   </section>
+
   <!-- What They Said -->
   <section class="review-section">
     <div class="container">
       <h2 class="section-title">What They Said</h2>
-
       <div class="slider">
-        <button class="slider-btn prev" aria-label="Previous review">&#8249;</button>
+        <button class="slider-btn prev" type="button" aria-label="Previous review">&#8249;</button>
         <div class="track">
           <article class="review-card">
             <img class="photo" src="image 81.jpg" alt="Essence long denim">
@@ -211,7 +215,6 @@
             <p class="review-by">~Lisa</p>
             <p class="review-text">Fits perfectly and feels comfortable all day. Easy to match with tops.</p>
           </article>
-
           <article class="review-card">
             <img class="photo" src="image 82.jpg" alt="Andcable knit top">
             <p class="review-name">Andcable Knit Top</p>
@@ -219,7 +222,6 @@
             <p class="review-by">~Amy</p>
             <p class="review-text">Soft material and a lovely shape. Very casual and easy to wear.</p>
           </article>
-
           <article class="review-card">
             <img class="photo" src="image 83.jpg" alt="Candy stripe boxy">
             <p class="review-name">Candy Stripe Boxy</p>
@@ -227,7 +229,6 @@
             <p class="review-by">~Tiffany</p>
             <p class="review-text">Bright colours and a relaxed fit. I get compliments every time I wear it.</p>
           </article>
-
           <article class="review-card">
             <img class="photo" src="image 84.jpg" alt="Soft ribbon blouse">
             <p class="review-name">Soft Ribbon Blouse</p>
@@ -235,14 +236,14 @@
             <p class="review-by">~Nina</p>
             <p class="review-text">Lightweight and cute. Great for both office and weekend outings.</p>
           </article>
-           <article class="review-card">
+          <article class="review-card">
             <img class="photo" src="image 85.jpg" alt="Soft ribbon blouse">
             <p class="review-name">Soft Ribbon Blouse</p>
             <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <p class="review-by">~Nina</p>
             <p class="review-text">Lightweight and cute. Great for both office and weekend outings.</p>
           </article>
-           <article class="review-card">
+          <article class="review-card">
             <img class="photo" src="image 86.jpg" alt="Soft ribbon blouse">
             <p class="review-name">Soft Ribbon Blouse</p>
             <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
@@ -250,10 +251,11 @@
             <p class="review-text">Lightweight and cute. Great for both office and weekend outings.</p>
           </article>
         </div>
-        <button class="slider-btn next" aria-label="Next review">&#8250;</button>
+        <button class="slider-btn next" type="button" aria-label="Next review">&#8250;</button>
       </div>
     </div>
   </section>
+
   <!-- Sign up -->
   <section class="signup-section">
     <div class="container signup-inner">
@@ -282,11 +284,10 @@
       </form>
     </div>
   </section>
-  <!-- Footer -->
+
   <footer class="site-footer">
     <div class="container footer-top">
       <div class="footer-brand">MAJIWOO</div>
-
       <div class="footer-col">
         <h4>About Us</h4>
         <a href="#">News</a>
